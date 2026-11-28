@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffef9">
+  <title>Derank Community — Discord Valorant Derank</title>
+  <meta name="description" content="Komunitas Discord buat nurunin rank di Valorant. Main santai, yang penting derank, no tryhard jadi full santai — ngobrol di #chat-para-deranker & #clips and highlight.">
+  <meta property="og:title" content="Derank Community — Discord Valorant Derank">
+  <meta property="og:description" content="Komunitas Discord buat nurunin rank di Valorant. Main santai, yang penting derank, no tryhard jadi full santai — ngobrol di #chat-para-deranker & #clips and highlight.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23fffef9' stroke='%231e293b' stroke-width='4'/%3E%3Cpath d='M12 40h40v10H12z' fill='%23fef08a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Comic Sans MS, sans-serif' font-weight='700' font-size='26' fill='%231e293b'%3EDR%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fffef9;
+      --paper-bg: #faf8f2;
+      --ink: #1e293b;
+      --ink-muted: #334155;
+      --hl: #fef08a;
+      --pen-blue: #2563eb;
+      --pen-blue-hover: #1d4ed8;
+      --wash-yellow: #fef9c3;
+      --wash-blue: #dbeafe;
+      --wash-violet: #ede9fe;
+      --wash-pink: #fce7f3;
+      --wash-sky: #eff6ff;
+      --online: #16a34a;
+      --border: 2px solid var(--ink);
+      --border-dashed: 2px dashed var(--ink);
+      --shadow-sketch: 4px 4px 0 rgba(30, 41, 59, 0.16);
+      --shadow-sketch-lg: 5px 5px 0 rgba(30, 41, 59, 0.2);
+      --wobble-1: 255px 16px 225px 16px / 16px 225px 16px 255px;
+      --wobble-2: 18px 225px 16px 255px / 225px 16px 255px 18px;
+      --wobble-3: 245px 18px 215px 14px / 14px 215px 18px 245px;
+      --wobble-pill: 255px 25px 225px 25px / 25px 225px 25px 255px;
+      --font-display: "Patrick Hand", "Comic Sans MS", cursive, sans-serif;
+      --font-note: "Caveat", cursive, sans-serif;
+      --font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--paper-bg);
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(rgba(30, 41, 59, 0.08) 1px, transparent 1px),
+        linear-gradient(to right, rgba(30, 41, 59, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.03) 1px, transparent 1px);
+      background-size: 22px 22px, 44px 44px, 44px 44px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+    }
+
+    :where(a, button, [tabindex="0"]):focus-visible {
+      outline: 3px solid var(--pen-blue);
+      outline-offset: 3px;
+    }
+
+    .hl {
+      padding: 0 0.28rem;
+      background: linear-gradient(180deg, transparent 52%, var(--hl) 52%);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-block-size: 44px;
+      padding: 0.6rem 1.2rem;
+      border: var(--border);
+      border-radius: var(--wobble-1);
+      box-shadow: var(--shadow-sketch);
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.14s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 rgba(30, 41, 59, 0.18);
+    }
+
+    .btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 0 0 0 rgba(30, 41, 59, 0.18);
+    }
+
+    .btn-primary {
+      min-block-size: 56px;
+      padding: 0.85rem 1.55rem;
+      background-color: var(--pen-blue);
+      color: var(--paper);
+      border-radius: var(--wobble-3);
+      box-shadow: var(--shadow-sketch-lg);
+      font-size: 1.25rem;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--pen-blue-hover);
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 rgba(30, 41, 59, 0.22);
+    }
+
+    .btn-primary:active {
+      transform: translate(5px, 5px);
+      box-shadow: 0 0 0 rgba(30, 41, 59, 0.22);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.85rem;
+      border: var(--border);
+      border-radius: var(--wobble-pill);
+      background-color: var(--wash-yellow);
+      color: var(--ink);
+      box-shadow: 2px 2px 0 rgba(30, 41, 59, 0.14);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Guild Badge */
+    .guild-badge {
+      position: relative;
+      flex-shrink: 0;
+      border: var(--border);
+      border-radius: var(--wobble-2);
+      background-color: var(--wash-violet);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: var(--font-display);
+      font-weight: 700;
+    }
+
+    .guild-badge--sm {
+      width: 42px;
+      height: 42px;
+      font-size: 1.05rem;
+    }
+
+    .guild-badge--lg {
+      width: 56px;
+      height: 56px;
+      font-size: 1.35rem;
+    }
+
+    .guild-icon {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .guild-icon[hidden] {
+      display: none;
+    }
+
+    /* Header */
+    .site-header {
+      padding-top: max(0.85rem, env(safe-area-inset-top, 0px));
+      padding-bottom: 0.85rem;
+      background-color: var(--paper);
+      border-bottom: var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 0.9rem + 1vw, 1.45rem);
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .header-cta {
+      flex-shrink: 0;
+      background-color: var(--wash-yellow);
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(2rem, 5vw, 4.25rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 3rem;
+      }
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.15rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 1.4rem + 4.8vw, 4.75rem);
+      line-height: 1.03;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 0.94rem + 0.35vw, 1.14rem);
+      color: var(--ink-muted);
+      max-width: 48ch;
+      text-wrap: pretty;
+    }
+
+    .hero-sub code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 0.08rem 0.35rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background-color: var(--wash-yellow);
+    }
+
+    .hero-cta-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .hero-cta-row .btn-primary {
+      width: 100%;
+    }
+
+    @media (min-width: 520px) {
+      .hero-cta-row {
+        width: auto;
+      }
+
+      .hero-cta-row .btn-primary {
+        width: auto;
+      }
+    }
+
+    .doodle-arrow {
+      display: none;
+      color: var(--ink);
+    }
+
+    @media (min-width: 520px) {
+      .doodle-arrow {
+        display: inline-block;
+      }
+    }
+
+    .hero-note {
+      font-family: var(--font-note);
+      font-size: 1.25rem;
+      color: var(--ink-muted);
+      line-height: 1.2;
+    }
+
+    /* Wireframe Invite Card */
+    .hero-card-wrap {
+      position: relative;
+      padding: 1rem 0.45rem 0.5rem;
+      max-width: 430px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .sticky-note {
+      position: absolute;
+      top: 0;
+      right: 0.75rem;
+      z-index: 2;
+      padding: 0.25rem 0.75rem;
+      border: var(--border);
+      border-radius: var(--wobble-pill);
+      background-color: var(--hl);
+      box-shadow: 3px 3px 0 rgba(30, 41, 59, 0.18);
+      font-family: var(--font-note);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      transform: rotate(5deg);
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: sticky-wobble 5s ease-in-out infinite;
+      }
+    }
+
+    .invite-card {
+      position: relative;
+      padding: 1.35rem 1.25rem;
+      background-color: var(--paper);
+      border: var(--border);
+      border-radius: var(--wobble-1);
+      box-shadow: var(--shadow-sketch-lg);
+
+      @media (min-width: 600px) {
+        transform: rotate(-1deg);
+      }
+    }
+
+    .invite-head {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+      padding-right: 4.5rem;
+    }
+
+    .invite-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--online);
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+    }
+
+    .channel-list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      padding: 0.85rem;
+      border: var(--border-dashed);
+      border-radius: var(--wobble-2);
+      background-color: var(--paper-bg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.4rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .channel-item--active {
+      background: linear-gradient(180deg, transparent 15%, var(--hl) 15%);
+      border: 1.5px solid var(--ink);
+      border-radius: var(--wobble-pill);
+    }
+
+    .channel-item--highlight {
+      background-color: var(--wash-blue);
+      border: 1.5px dashed var(--ink);
+      border-radius: var(--wobble-3);
+    }
+
+    .channel-tag {
+      font-family: var(--font-note);
+      font-size: 1rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Doodle Marquee */
+    .marquee {
+      overflow: hidden;
+      border-top: var(--border-dashed);
+      border-bottom: var(--border-dashed);
+      background-color: var(--wash-yellow);
+      color: var(--ink);
+      padding-block: 0.72rem;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: marquee-scroll 26s linear infinite;
+      }
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 0.9rem + 0.75vw, 1.35rem);
+      padding-right: 1.25rem;
+    }
+
+    .marquee-star {
+      color: var(--pen-blue);
+      margin-inline: 0.65rem;
+    }
+
+    /* Sketch Sections */
+    .section {
+      padding-block: clamp(2.25rem, 5vw, 3.75rem);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.75rem);
+      line-height: 1.05;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .section-doodle-note {
+      font-family: var(--font-note);
+      font-size: 1.3rem;
+      color: var(--ink-muted);
+    }
+
+    /* Blueprint-faithful Sketch Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .sketch-card {
+      padding: 1.35rem 1.35rem;
+      background-color: var(--paper);
+      color: var(--ink);
+      border: var(--border);
+      border-radius: var(--wobble-1);
+      box-shadow: var(--shadow-sketch);
+      display: grid;
+      align-content: start;
+      gap: 0.45rem;
+    }
+
+    .sketch-card--yellow {
+      background-color: var(--wash-yellow);
+      border-radius: var(--wobble-2);
+    }
+
+    .sketch-card--sky {
+      background-color: var(--wash-sky);
+      border-radius: var(--wobble-3);
+    }
+
+    .sketch-num {
+      font-family: var(--font-note);
+      font-size: 1.65rem;
+      line-height: 1;
+      color: var(--pen-blue);
+    }
+
+    .sketch-card strong {
+      justify-self: start;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 400;
+      padding: 0 0.3rem;
+      background: linear-gradient(180deg, transparent 52%, var(--hl) 52%);
+    }
+
+    .sketch-card p {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    /* Steps with Wireframe Connectors */
+    .steps-row {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 820px) {
+      .steps-row {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 0.65rem;
+      }
+    }
+
+    .step-box {
+      flex: 1;
+      padding: 1.15rem 1.2rem;
+      background-color: var(--paper);
+      border: var(--border);
+      border-radius: var(--wobble-2);
+      box-shadow: var(--shadow-sketch);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .step-badge {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border: var(--border);
+      border-radius: var(--wobble-pill);
+      background-color: var(--hl);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+    }
+
+    .step-connector {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 820px) {
+      .step-connector {
+        display: flex;
+      }
+    }
+
+    /* Final Notebook CTA Sheet */
+    .final-cta {
+      padding: 0.65rem;
+      background-color: var(--wash-yellow);
+      border: var(--border);
+      border-radius: var(--wobble-1);
+      box-shadow: var(--shadow-sketch-lg);
+    }
+
+    .final-cta-inner {
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      border: var(--border-dashed);
+      border-radius: var(--wobble-3);
+      background-color: var(--paper);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 760px) {
+      .final-cta-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .final-cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 1.35rem + 2.4vw, 2.85rem);
+      line-height: 1.05;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .final-cta p {
+      color: var(--ink-muted);
+      margin-top: 0.35rem;
+      text-wrap: pretty;
+    }
+
+    .noscript-bar {
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      border: var(--border);
+      border-radius: var(--wobble-2);
+      background-color: var(--wash-yellow);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--border);
+      background-color: var(--paper);
+      padding-top: 1.2rem;
+      padding-bottom: max(1.2rem, env(safe-area-inset-bottom, 0px));
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sketchy Captcha Modal */
+    dialog#captcha {
+      margin: auto;
+      width: min(420px, calc(100vw - 24px));
+      max-height: calc(100dvh - 24px);
+      padding: 0;
+      border: var(--border);
+      border-radius: var(--wobble-1);
+      box-shadow: var(--shadow-sketch-lg);
+      background-color: var(--paper);
+      color: var(--ink);
+      overflow-y: auto;
+    }
+
+    dialog#captcha:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog#captcha[open] {
+      display: block;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: dialog-pop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+    }
+
+    dialog#captcha::backdrop {
+      background: rgba(30, 41, 59, 0.58);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .modal-inner {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .modal-inner.shake {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: modal-shake 0.38s ease-in-out;
+      }
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .modal-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-mini {
+      min-block-size: 40px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.92rem;
+      box-shadow: 2px 2px 0 rgba(30, 41, 59, 0.18);
+    }
+
+    .btn-close {
+      min-inline-size: 40px;
+      padding: 0.3rem 0.65rem;
+      font-size: 1.15rem;
+      line-height: 1;
+      background-color: var(--wash-pink);
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      line-height: 1.1;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .challenge-instruction {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .captcha-status {
+      min-height: 1.4em;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--pen-blue);
+    }
+
+    .captcha-status.is-error {
+      color: #b91c1c;
+    }
+
+    /* Captcha Type 1: Sketchy Slider */
+    .slider-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 300 / 170;
+      border: var(--border);
+      border-radius: var(--wobble-2);
+      overflow: hidden;
+      background-color: var(--paper);
+    }
+
+    .slider-bg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slider-piece {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 20%;
+      pointer-events: none;
+    }
+
+    .slider-track {
+      position: relative;
+      height: 48px;
+      border: var(--border);
+      border-radius: var(--wobble-pill);
+      background-color: var(--wash-yellow);
+      box-shadow: 3px 3px 0 rgba(30, 41, 59, 0.16);
+      display: grid;
+      place-items: center;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .slider-hint {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--ink);
+      pointer-events: none;
+      transition: opacity 0.1s ease;
+    }
+
+    .slider-handle {
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      width: 48px;
+      height: 48px;
+      border: var(--border);
+      border-radius: var(--wobble-1);
+      background-color: var(--pen-blue);
+      color: var(--paper);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      cursor: grab;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .slider-handle.dragging {
+      cursor: grabbing;
+      background-color: var(--pen-blue-hover);
+    }
+
+    /* Captcha Type 2: Doodle Image Match */
+    .match-sample {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      border: var(--border-dashed);
+      border-radius: var(--wobble-2);
+      background-color: var(--wash-yellow);
+      font-weight: 700;
+    }
+
+    .match-sample-box {
+      width: 46px;
+      height: 46px;
+      border: var(--border);
+      border-radius: var(--wobble-1);
+      background-color: var(--paper);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    .match-tile {
+      position: relative;
+      aspect-ratio: 1;
+      min-block-size: 64px;
+      border: var(--border);
+      border-radius: var(--wobble-1);
+      box-shadow: 3px 3px 0 rgba(30, 41, 59, 0.16);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+    }
+
+    .match-tile[aria-pressed="true"] {
+      background-color: var(--pen-blue) !important;
+      color: var(--paper);
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 rgba(30, 41, 59, 0.18);
+    }
+
+    .tile-check {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--ink);
+      border-radius: var(--wobble-pill);
+      background-color: var(--hl);
+      color: var(--ink);
+      display: none;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .match-tile[aria-pressed="true"] .tile-check {
+      display: grid;
+    }
+
+    /* Captcha Type 3: President Polaroid Sketch Cards */
+    .pres-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    @media (max-width: 359px) {
+      .pres-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pres-tile {
+      display: flex;
+      flex-direction: column;
+      min-block-size: 64px;
+      padding: 0.25rem;
+      border: var(--border);
+      border-radius: var(--wobble-3);
+      box-shadow: 3px 3px 0 rgba(30, 41, 59, 0.16);
+      background-color: var(--paper);
+      color: var(--ink);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .pres-tile:hover,
+    .pres-tile:focus-visible {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 rgba(30, 41, 59, 0.18);
+      background-color: var(--wash-yellow);
+    }
+
+    .pres-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: var(--wash-violet);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .pres-skeleton {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--wash-violet),
+        var(--wash-violet) 6px,
+        #f5f3ff 6px,
+        #f5f3ff 12px
+      );
+    }
+
+    .pres-photo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .pres-monogram {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      background-color: var(--wash-violet);
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: var(--ink);
+    }
+
+    .pres-name {
+      padding: 0.32rem 0.15rem 0.15rem;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      line-height: 1.15;
+    }
+
+    /* Success Panel */
+    .success-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.8rem;
+      padding-block: 0.5rem;
+    }
+
+    .success-check {
+      width: 64px;
+      height: 64px;
+      border: var(--border);
+      border-radius: var(--wobble-2);
+      box-shadow: var(--shadow-sketch);
+      background-color: var(--hl);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 2rem;
+    }
+
+    .success-title {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      line-height: 1;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 16px;
+      border: var(--border);
+      border-radius: var(--wobble-pill);
+      background-color: var(--paper-bg);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      background-color: var(--pen-blue);
+      transform-origin: left center;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: fill-bar 1.2s linear forwards;
+      }
+    }
+
+    .fallback-link {
+      color: var(--pen-blue);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Keyframes */
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes sticky-wobble {
+      0%, 100% { transform: rotate(5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes dialog-pop {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes modal-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes fill-bar {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn,
+      .btn-primary,
+      .match-tile,
+      .pres-tile {
+        transition: background-color 0.12s ease;
+      }
+
+      .btn:hover,
+      .btn:focus-visible,
+      .btn:active,
+      .btn-primary:hover,
+      .btn-primary:focus-visible,
+      .btn-primary:active,
+      .match-tile[aria-pressed="true"],
+      .pres-tile:hover,
+      .pres-tile:focus-visible {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="guild-badge guild-badge--sm">
+          <span class="guild-monogram" aria-hidden="true">DR</span>
+          <img class="guild-icon" alt="" hidden>
+        </div>
+        <span class="wordmark">Derank Community</span>
+      </div>
+      <button type="button" class="btn header-cta" data-join>Gabung ✏️</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="chip">✏️ Valorant Derank · Discord 2026</span>
+          <h1 class="hero-title">Nurunin rank Valorant. <span class="hl">Full santai.</span></h1>
+          <p class="hero-sub">
+            Komunitas buat nurunin rank di Valorant tanpa stres. Main santai, yang penting derank,
+            no tryhard jadi full santai — ngobrol di <code>#chat-para-deranker</code> dan share momen di
+            <code>#clips and highlight</code>.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" data-join>
+              <svg width="22" height="22" viewBox="0 0 127.14 96.36" fill="currentColor" aria-hidden="true">
+                <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+              </svg>
+              <span>Masuk Discord</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <svg class="doodle-arrow" width="54" height="32" viewBox="0 0 54 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M50 8c-14-4-28-2-42 10"/>
+              <path d="M16 11l-9 8 11 3"/>
+            </svg>
+          </div>
+          <p class="hero-note">↗ Verifikasi singkat dulu — biar bukan bot.</p>
+          <noscript>
+            <p class="noscript-bar">
+              JavaScript nonaktif. Langsung gabung di sini:
+              <a href="https://discord.gg/9FUXQuV59v">https://discord.gg/9FUXQuV59v</a>
+            </p>
+          </noscript>
+        </div>
+
+        <div class="hero-card-wrap">
+          <div class="sticky-note">✏️ no tryhard!</div>
+          <div class="invite-card">
+            <div class="invite-head">
+              <div class="guild-badge guild-badge--lg">
+                <span class="guild-monogram" aria-hidden="true">DR</span>
+                <img class="guild-icon" alt="" hidden>
+              </div>
+              <div>
+                <div class="invite-title guild-name">Derank Community</div>
+                <div class="status-line">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span class="guild-status">Server baru — jadi member OG</span>
+                </div>
+              </div>
+            </div>
+
+            <ul class="channel-list" aria-label="Channel di server">
+              <li class="channel-item channel-item--active">
+                <span># chat-para-deranker</span>
+                <span class="channel-tag">ramai</span>
+              </li>
+              <li class="channel-item channel-item--highlight">
+                <span># clips and highlight</span>
+                <span class="channel-tag">momen gg</span>
+              </li>
+              <li class="channel-item">
+                <span># cari-party-derank</span>
+                <span class="channel-tag">5-stack valo</span>
+              </li>
+              <li class="channel-item">
+                <span># curhat-rank</span>
+                <span class="channel-tag">otw iron 1</span>
+              </li>
+              <li class="channel-item">
+                <span>🔊 Lounge</span>
+                <span class="channel-tag">voice santai</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee">
+      <div class="marquee-track">
+        <span class="marquee-group">
+          #chat-para-deranker <span class="marquee-star" aria-hidden="true">✦</span>
+          #clips and highlight <span class="marquee-star" aria-hidden="true">✦</span>
+          derank valorant <span class="marquee-star" aria-hidden="true">✦</span>
+          main santai <span class="marquee-star" aria-hidden="true">✦</span>
+          yang penting derank <span class="marquee-star" aria-hidden="true">✦</span>
+          no tryhard <span class="marquee-star" aria-hidden="true">✦</span>
+          full santai <span class="marquee-star" aria-hidden="true">✦</span>
+        </span>
+        <span class="marquee-group" aria-hidden="true">
+          #chat-para-deranker <span class="marquee-star">✦</span>
+          #clips and highlight <span class="marquee-star">✦</span>
+          derank valorant <span class="marquee-star">✦</span>
+          main santai <span class="marquee-star">✦</span>
+          yang penting derank <span class="marquee-star">✦</span>
+          no tryhard <span class="marquee-star">✦</span>
+          full santai <span class="marquee-star">✦</span>
+        </span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-heading"><span class="hl">Kenapa join?</span></h2>
+          <span class="section-doodle-note">(catatan singkat)</span>
+        </div>
+        <div class="cards-grid">
+          <article class="sketch-card">
+            <span class="sketch-num">01</span>
+            <strong>✏️ Tujuan jelas: derank Valorant</strong>
+            <p>Cari party 5-stack buat nurunin rank Valorant bareng sampai target — kompak dan nggak ngerugiin random.</p>
+          </article>
+          <article class="sketch-card sketch-card--yellow">
+            <span class="sketch-num">02</span>
+            <strong>✏️ No tryhard, full santai</strong>
+            <p>Nggak usah pusing aim atau strat ribet. Whiff ya ketawa, kalah ya memang tujuannya.</p>
+          </article>
+          <article class="sketch-card sketch-card--sky">
+            <span class="sketch-num">03</span>
+            <strong>✏️ Yang penting derank &amp; seru</strong>
+            <p>Bebas toxic, bebas pressure. Ngobrol santai di #chat-para-deranker &amp; simpan momen di #clips and highlight.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-heading">Cara masuk</h2>
+          <span class="section-doodle-note">3 langkah doang</span>
+        </div>
+        <ol class="steps-row">
+          <li class="step-box">
+            <span class="step-badge">1</span>
+            <span>Klik tombol Masuk Discord</span>
+          </li>
+          <li class="step-connector" aria-hidden="true">
+            <svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 10h22"/>
+              <path d="M18 4l7 6-7 6"/>
+            </svg>
+          </li>
+          <li class="step-box">
+            <span class="step-badge">2</span>
+            <span>Selesaikan captcha (acak)</span>
+          </li>
+          <li class="step-connector" aria-hidden="true">
+            <svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 10h22"/>
+              <path d="M18 4l7 6-7 6"/>
+            </svg>
+          </li>
+          <li class="step-box">
+            <span class="step-badge">3</span>
+            <span>Langsung masuk &amp; derank bareng</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="final-cta">
+          <div class="final-cta-inner">
+            <div>
+              <h2><span class="hl">Siap nurunin rank Valorant?</span></h2>
+              <p>Main santai, yang penting derank, no tryhard jadi full santai. Mampir ke #chat-para-deranker &amp; #clips and highlight.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-join>
+              <span>Masuk Discord</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      © 2026 Derank Community · Tidak berafiliasi dengan Discord Inc.
+    </div>
+  </footer>
+
+  <dialog id="captcha" aria-labelledby="captcha-title">
+    <div class="modal-inner" id="captcha-inner">
+      <div class="modal-top">
+        <span class="chip" id="captcha-chip">VERIFIKASI</span>
+        <div class="modal-controls">
+          <button type="button" class="btn btn-mini" id="captcha-refresh" aria-label="Ganti tantangan">↻ Ganti</button>
+          <button type="button" class="btn btn-mini btn-close" id="captcha-close" aria-label="Tutup">×</button>
+        </div>
+      </div>
+      <h1 class="modal-title" id="captcha-title">Buktikan kamu bukan bot</h1>
+      <div id="captcha-body"></div>
+      <p class="captcha-status" id="captcha-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+
+  <script>
+    const INVITE = 'https://discord.gg/9FUXQuV59v';
+    const TYPES = ['slider', 'match', 'president'];
+
+    const dialog = document.getElementById('captcha');
+    const modalInner = document.getElementById('captcha-inner');
+    const chipEl = document.getElementById('captcha-chip');
+    const bodyEl = document.getElementById('captcha-body');
+    const statusEl = document.getElementById('captcha-status');
+    const refreshBtn = document.getElementById('captcha-refresh');
+    const closeBtn = document.getElementById('captcha-close');
+
+    let lastType = null;
+    let failTimer = null;
+    let successTimer = null;
+    let redirectTimer = null;
+    let challengeRunId = 0;
+
+    function clearTimers() {
+      clearTimeout(failTimer);
+      clearTimeout(successTimer);
+      clearTimeout(redirectTimer);
+      failTimer = null;
+      successTimer = null;
+      redirectTimer = null;
+    }
+
+    function setStatus(msg, isError = false) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle('is-error', isError);
+    }
+
+    function pickRandomType() {
+      const pool = TYPES.filter((t) => t !== lastType);
+      const next = pool[Math.floor(Math.random() * pool.length)];
+      lastType = next;
+      return next;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function triggerFail(message, currentRun) {
+      if (currentRun !== challengeRunId) return;
+      clearTimers();
+      setStatus(message, true);
+      modalInner.classList.remove('shake');
+      void modalInner.offsetWidth;
+      modalInner.classList.add('shake');
+      failTimer = setTimeout(() => {
+        if (dialog.open && currentRun === challengeRunId) {
+          loadChallenge();
+        }
+      }, 900);
+    }
+
+    function showSuccessPanel() {
+      clearTimers();
+      challengeRunId++;
+      refreshBtn.hidden = true;
+      chipEl.textContent = 'TERVERIFIKASI';
+      setStatus('');
+
+      bodyEl.innerHTML = '';
+      const panel = document.createElement('div');
+      panel.className = 'success-panel';
+      panel.innerHTML = `
+        <div class="success-check" aria-hidden="true">✓</div>
+        <div class="success-title">LOLOS!</div>
+        <p>Mengalihkan ke Discord…</p>
+        <div class="progress-bar" aria-hidden="true"><div class="progress-fill"></div></div>
+        <a class="fallback-link" href="${INVITE}">Klik di sini kalau tidak teralih</a>
+      `;
+      bodyEl.appendChild(panel);
+
+      redirectTimer = setTimeout(() => {
+        if (dialog.open) {
+          window.location.href = INVITE;
+        }
+      }, 1200);
+    }
+
+    /* ---------------- Type 1: Sketchbook Slider Puzzle ---------------- */
+    function buildPiecePath(x, y) {
+      const s = 44;
+      const r = 8;
+      const p = new Path2D();
+      p.moveTo(x, y);
+      p.lineTo(x + s * 0.34, y);
+      p.arc(x + s * 0.5, y - r * 0.45, r, Math.PI * 0.85, Math.PI * 0.15, false);
+      p.lineTo(x + s, y);
+      p.lineTo(x + s, y + s * 0.34);
+      p.arc(x + s + r * 0.45, y + s * 0.5, r, -Math.PI * 0.65, Math.PI * 0.65, false);
+      p.lineTo(x + s, y + s);
+      p.lineTo(x, y + s);
+      p.closePath();
+      return p;
+    }
+
+    function drawProceduralBg(ctx, w, h) {
+      ctx.fillStyle = '#fffef9';
+      ctx.fillRect(0, 0, w, h);
+
+      // Faint sketchbook graph grid
+      ctx.strokeStyle = 'rgba(30, 41, 59, 0.08)';
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 20) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, h);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 20) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+
+      const palette = ['#fef08a', '#dbeafe', '#ede9fe', '#fce7f3', '#dcfce7'];
+      for (let i = 0; i < 14; i++) {
+        ctx.save();
+        ctx.fillStyle = palette[Math.floor(Math.random() * palette.length)];
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 2;
+        const kind = i % 3;
+        if (kind === 0) {
+          const rw = 26 + Math.random() * 52;
+          const rh = 20 + Math.random() * 42;
+          const rx = Math.random() * (w - 20);
+          const ry = Math.random() * (h - 20);
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.strokeRect(rx, ry, rw, rh);
+        } else if (kind === 1) {
+          const cr = 12 + Math.random() * 22;
+          const cx = Math.random() * w;
+          const cy = Math.random() * h;
+          ctx.beginPath();
+          ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.translate(Math.random() * w, Math.random() * h);
+          ctx.rotate((Math.random() - 0.5) * 1.4);
+          ctx.fillRect(-38, -7, 76, 14);
+          ctx.strokeRect(-38, -7, 76, 14);
+        }
+        ctx.restore();
+      }
+    }
+
+    function renderSlider(currentRun) {
+      chipEl.textContent = 'PUZZLE GESER';
+      const W = 300;
+      const H = 170;
+      const PIECE_BOX = 60;
+      const MAX_POS = W - PIECE_BOX;
+      const tx = Math.floor(110 + Math.random() * (236 - 110 + 1));
+      const ty = Math.floor(22 + Math.random() * (104 - 22 + 1));
+
+      const offscreen = document.createElement('canvas');
+      offscreen.width = W;
+      offscreen.height = H;
+      drawProceduralBg(offscreen.getContext('2d'), W, H);
+
+      const instr = document.createElement('p');
+      instr.className = 'challenge-instruction';
+      instr.textContent = 'Geser kepingan sampai pas';
+
+      const stage = document.createElement('div');
+      stage.className = 'slider-stage';
+
+      const bgCanvas = document.createElement('canvas');
+      bgCanvas.className = 'slider-bg';
+      bgCanvas.width = W;
+      bgCanvas.height = H;
+      const bgCtx = bgCanvas.getContext('2d');
+      bgCtx.drawImage(offscreen, 0, 0);
+
+      const holePath = buildPiecePath(tx + 2, ty);
+      bgCtx.fillStyle = 'rgba(30, 41, 59, 0.35)';
+      bgCtx.fill(holePath);
+      bgCtx.strokeStyle = '#1e293b';
+      bgCtx.lineWidth = 2;
+      bgCtx.setLineDash([4, 3]);
+      bgCtx.stroke(holePath);
+      bgCtx.setLineDash([]);
+
+      const pieceCanvas = document.createElement('canvas');
+      pieceCanvas.className = 'slider-piece';
+      pieceCanvas.width = PIECE_BOX;
+      pieceCanvas.height = H;
+      const pieceCtx = pieceCanvas.getContext('2d');
+      const pieceShape = buildPiecePath(2, ty);
+      pieceCtx.save();
+      pieceCtx.clip(pieceShape);
+      pieceCtx.drawImage(offscreen, -tx, 0);
+      pieceCtx.restore();
+      pieceCtx.strokeStyle = '#1e293b';
+      pieceCtx.lineWidth = 2;
+      pieceCtx.stroke(pieceShape);
+
+      stage.append(bgCanvas, pieceCanvas);
+
+      const track = document.createElement('div');
+      track.className = 'slider-track';
+
+      const hint = document.createElement('span');
+      hint.className = 'slider-hint';
+      hint.textContent = 'Geser →';
+
+      const handle = document.createElement('div');
+      handle.className = 'slider-handle';
+      handle.setAttribute('role', 'slider');
+      handle.setAttribute('tabindex', '0');
+      handle.setAttribute('aria-label', 'Geser kepingan');
+      handle.setAttribute('aria-valuemin', '0');
+      handle.setAttribute('aria-valuemax', String(MAX_POS));
+      handle.setAttribute('aria-valuenow', '0');
+      handle.textContent = '→';
+
+      track.append(hint, handle);
+      bodyEl.append(instr, stage, track);
+
+      let pos = 0;
+      let dragging = false;
+      let locked = false;
+      let startX = 0;
+      let startPos = 0;
+
+      function updatePos(nextPos) {
+        pos = Math.max(0, Math.min(MAX_POS, nextPos));
+        pieceCanvas.style.left = `${(pos / W) * 100}%`;
+        const ratio = pos / MAX_POS;
+        handle.style.left = `calc(${ratio} * (100% - 44px) - 2px)`;
+        handle.setAttribute('aria-valuenow', String(Math.round(pos)));
+        hint.style.opacity = String(Math.max(0, 1 - pos / 70));
+      }
+
+      function verifySlider() {
+        if (locked || currentRun !== challengeRunId) return;
+        locked = true;
+        if (Math.abs(pos - tx) <= 6) {
+          showSuccessPanel();
+        } else {
+          triggerFail('Belum pas, coba lagi.', currentRun);
+        }
+      }
+
+      handle.addEventListener('pointerdown', (e) => {
+        if (locked || e.button !== 0) return;
+        dragging = true;
+        startX = e.clientX;
+        startPos = pos;
+        handle.classList.add('dragging');
+        try {
+          handle.setPointerCapture(e.pointerId);
+        } catch (_) {}
+      });
+
+      handle.addEventListener('pointermove', (e) => {
+        if (!dragging || locked) return;
+        const canvasWidth = bgCanvas.getBoundingClientRect().width || W;
+        const deltaCanvas = (e.clientX - startX) * (W / canvasWidth);
+        updatePos(startPos + deltaCanvas);
+      });
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        handle.classList.remove('dragging');
+        verifySlider();
+      }
+
+      handle.addEventListener('pointerup', endDrag);
+      handle.addEventListener('pointercancel', () => {
+        dragging = false;
+        handle.classList.remove('dragging');
+      });
+
+      handle.addEventListener('keydown', (e) => {
+        if (locked) return;
+        const step = e.shiftKey ? 12 : 4;
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          updatePos(pos + step);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          updatePos(pos - step);
+        } else if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          verifySlider();
+        }
+      });
+
+      updatePos(0);
+    }
+
+    /* ---------------- Type 2: Doodle Image Match ---------------- */
+    const ICONS = [
+      {
+        id: 'gamepad',
+        label: 'Stik',
+        paths: '<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/>'
+      },
+      {
+        id: 'headset',
+        label: 'Headset',
+        paths: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>'
+      },
+      {
+        id: 'crown',
+        label: 'Mahkota',
+        paths: '<path d="m2 18 2-10 5 4 3-7 3 7 5-4 2 10Z"/><path d="M4 21h16"/>'
+      },
+      {
+        id: 'trophy',
+        label: 'Piala',
+        paths: '<path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 4h12v6a6 6 0 0 1-12 0V4Z"/><path d="M12 16v4M8 20h8"/>'
+      },
+      {
+        id: 'skull',
+        label: 'Tengkorak',
+        paths: '<path d="M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3 6v3h10v-3c1.5-1 3-3 3-6a8 8 0 0 0-8-8Z"/><circle cx="9" cy="11" r="1.4"/><circle cx="15" cy="11" r="1.4"/><path d="M10 17v3M14 17v3"/>'
+      },
+      {
+        id: 'palm',
+        label: 'Pohon sawit',
+        paths: '<path d="M12 21V9"/><path d="M12 9c-3-4-7-4-9-1"/><path d="M12 9c3-4 7-4 9-1"/><path d="M12 9c-2-5-5-6-7-5"/><path d="M12 9c2-5 5-6 7-5"/><path d="M12 9c-3 0-6 2-7 5"/><path d="M12 9c3 0 6 2 7 5"/>'
+      }
+    ];
+
+    function makeIconSvg(icon, size = 30, deg = 0) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', String(size));
+      svg.setAttribute('height', String(size));
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '2');
+      svg.setAttribute('stroke-linecap', 'round');
+      svg.setAttribute('stroke-linejoin', 'round');
+      svg.setAttribute('aria-hidden', 'true');
+      if (deg !== 0) svg.style.transform = `rotate(${deg}deg)`;
+      svg.innerHTML = icon.paths;
+      return svg;
+    }
+
+    function renderMatch(currentRun) {
+      chipEl.textContent = 'COCOKKAN GAMBAR';
+      const target = ICONS[Math.floor(Math.random() * ICONS.length)];
+      const others = ICONS.filter((i) => i.id !== target.id);
+      const count = 2 + Math.floor(Math.random() * 3);
+      const tiles = [];
+
+      for (let i = 0; i < count; i++) tiles.push(target);
+      while (tiles.length < 9) {
+        tiles.push(others[Math.floor(Math.random() * others.length)]);
+      }
+      const deck = shuffle(tiles);
+      const bgs = ['#fffef9', '#fef9c3', '#dbeafe', '#ede9fe'];
+
+      const instr = document.createElement('p');
+      instr.className = 'challenge-instruction';
+      instr.textContent = 'Pilih SEMUA gambar yang sama dengan contoh';
+
+      const sample = document.createElement('div');
+      sample.className = 'match-sample';
+      const sampleBox = document.createElement('div');
+      sampleBox.className = 'match-sample-box';
+      sampleBox.appendChild(makeIconSvg(target, 32, 0));
+      const sampleText = document.createElement('span');
+      sampleText.textContent = `Contoh: ${target.label}`;
+      sample.append(sampleBox, sampleText);
+
+      const grid = document.createElement('div');
+      grid.className = 'match-grid';
+      const buttons = [];
+
+      deck.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'match-tile';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.setAttribute('aria-label', item.label);
+        btn.style.backgroundColor = bgs[Math.floor(Math.random() * bgs.length)];
+        const angle = Math.round((Math.random() - 0.5) * 40);
+        btn.appendChild(makeIconSvg(item, 32, angle));
+
+        const check = document.createElement('span');
+        check.className = 'tile-check';
+        check.setAttribute('aria-hidden', 'true');
+        check.textContent = '✓';
+        btn.appendChild(check);
+
+        btn.dataset.isTarget = item.id === target.id ? '1' : '0';
+        btn.addEventListener('click', () => {
+          const pressed = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+        });
+
+        buttons.push(btn);
+        grid.appendChild(btn);
+      });
+
+      const verifyBtn = document.createElement('button');
+      verifyBtn.type = 'button';
+      verifyBtn.className = 'btn btn-primary';
+      verifyBtn.textContent = 'Verifikasi';
+      let locked = false;
+
+      verifyBtn.addEventListener('click', () => {
+        if (locked || currentRun !== challengeRunId) return;
+        locked = true;
+        const ok = buttons.every((b) => {
+          const selected = b.getAttribute('aria-pressed') === 'true';
+          const shouldSelect = b.dataset.isTarget === '1';
+          return selected === shouldSelect;
+        });
+        if (ok) {
+          showSuccessPanel();
+        } else {
+          triggerFail('Ada yang salah/kelewat.', currentRun);
+        }
+      });
+
+      bodyEl.append(instr, sample, grid, verifyBtn);
+    }
+
+    /* ---------------- Type 3: President ("Nyawit") ---------------- */
+    const PRESIDENTS = [
+      { t: 'Sukarno', n: 'Soekarno' },
+      { t: 'Suharto', n: 'Soeharto' },
+      { t: 'B._J._Habibie', n: 'B.J. Habibie' },
+      { t: 'Abdurrahman_Wahid', n: 'Gus Dur' },
+      { t: 'Megawati_Sukarnoputri', n: 'Megawati' },
+      { t: 'Susilo_Bambang_Yudhoyono', n: 'SBY' },
+      { t: 'Joko_Widodo', n: 'Jokowi' },
+      { t: 'Prabowo_Subianto', n: 'Prabowo', answer: true }
+    ];
+
+    const photoCache = new Map();
+
+    async function fetchPresidentPhoto(title) {
+      if (photoCache.has(title)) return photoCache.get(title);
+      const storageKey = `pres_thumb_${title}`;
+      try {
+        const cached = sessionStorage.getItem(storageKey);
+        if (cached) {
+          photoCache.set(title, cached);
+          return cached;
+        }
+      } catch (_) {}
+
+      const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${title}`);
+      if (!res.ok) throw new Error('Wiki fetch failed');
+      const data = await res.json();
+      const url = data?.thumbnail?.source;
+      if (!url) throw new Error('No thumbnail');
+      photoCache.set(title, url);
+      try {
+        sessionStorage.setItem(storageKey, url);
+      } catch (_) {}
+      return url;
+    }
+
+    function initialsFor(name) {
+      return name
+        .split(/[\s.]+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0].toUpperCase())
+        .join('');
+    }
+
+    function renderPresident(currentRun) {
+      chipEl.textContent = 'TES NYAWIT';
+      const instr = document.createElement('p');
+      instr.className = 'challenge-instruction';
+      instr.textContent = 'Pilih presiden Indonesia yang paling nyawit 🌴';
+
+      const prabowo = PRESIDENTS.find((p) => p.answer);
+      const others = shuffle(PRESIDENTS.filter((p) => !p.answer)).slice(0, 5);
+      const picks = shuffle([prabowo, ...others]);
+
+      const grid = document.createElement('div');
+      grid.className = 'pres-grid';
+      let locked = false;
+
+      picks.forEach((pres) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pres-tile';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'pres-photo-wrap';
+        const skel = document.createElement('div');
+        skel.className = 'pres-skeleton';
+        wrap.appendChild(skel);
+
+        const caption = document.createElement('span');
+        caption.className = 'pres-name';
+        caption.textContent = pres.n;
+
+        btn.append(wrap, caption);
+        grid.appendChild(btn);
+
+        const showFallback = () => {
+          if (currentRun !== challengeRunId) return;
+          wrap.innerHTML = '';
+          const mono = document.createElement('div');
+          mono.className = 'pres-monogram';
+          mono.textContent = initialsFor(pres.n);
+          wrap.appendChild(mono);
+        };
+
+        fetchPresidentPhoto(pres.t)
+          .then((src) => {
+            if (currentRun !== challengeRunId) return;
+            const img = document.createElement('img');
+            img.className = 'pres-photo';
+            img.alt = pres.n;
+            img.referrerPolicy = 'no-referrer';
+            img.addEventListener('load', () => skel.remove());
+            img.addEventListener('error', showFallback);
+            img.src = src;
+            wrap.appendChild(img);
+          })
+          .catch(showFallback);
+
+        btn.addEventListener('click', () => {
+          if (locked || currentRun !== challengeRunId) return;
+          locked = true;
+          if (pres.answer) {
+            setStatus('Benar. Sawit juga pohon, ada daunnya.', false);
+            successTimer = setTimeout(() => {
+              if (dialog.open && currentRun === challengeRunId) {
+                showSuccessPanel();
+              }
+            }, 650);
+          } else {
+            triggerFail('Kurang nyawit 🌴. Coba lagi.', currentRun);
+          }
+        });
+      });
+
+      bodyEl.append(instr, grid);
+    }
+
+    /* ---------------- Challenge Controller ---------------- */
+    function loadChallenge() {
+      clearTimers();
+      challengeRunId++;
+      const currentRun = challengeRunId;
+      refreshBtn.hidden = false;
+      modalInner.classList.remove('shake');
+      setStatus('');
+      bodyEl.innerHTML = '';
+
+      const type = pickRandomType();
+      if (type === 'slider') renderSlider(currentRun);
+      else if (type === 'match') renderMatch(currentRun);
+      else renderPresident(currentRun);
+    }
+
+    document.querySelectorAll('[data-join]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        loadChallenge();
+        dialog.showModal();
+      });
+    });
+
+    refreshBtn.addEventListener('click', () => {
+      loadChallenge();
+    });
+
+    closeBtn.addEventListener('click', () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      clearTimers();
+      challengeRunId++;
+      modalInner.classList.remove('shake');
+      setStatus('');
+      bodyEl.innerHTML = '';
+    });
+
+    /* ---------------- Live Discord Guild Metadata ---------------- */
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await fetch('https://discord.com/api/v9/invites/9FUXQuV59v?with_counts=true');
+        if (!res.ok) return;
+        const data = await res.json();
+        const guild = data?.guild;
+        if (!guild) return;
+
+        if (guild.name) {
+          document.querySelectorAll('.guild-name').forEach((el) => {
+            el.textContent = guild.name;
+          });
+        }
+
+        if (guild.id && guild.icon) {
+          const iconUrl = `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}.png?size=128`;
+          document.querySelectorAll('.guild-icon').forEach((img) => {
+            img.addEventListener('load', () => {
+              img.hidden = false;
+              const mono = img.parentElement?.querySelector('.guild-monogram');
+              if (mono) mono.hidden = true;
+            });
+            img.src = iconUrl;
+          });
+        }
+
+        const members = Number(data.approximate_member_count || 0);
+        const online = Number(data.approximate_presence_count || 0);
+        if (members >= 20) {
+          document.querySelectorAll('.guild-status').forEach((el) => {
+            el.textContent = `${online} online · ${members} member`;
+          });
+        }
+      } catch (_) {
+        // Keep static fallbacks silently
+      }
+    });
+  </script>
+</body>
+</html>
